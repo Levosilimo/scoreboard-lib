@@ -27,8 +27,16 @@ describe('Live Football World Cup Scoreboard', () => {
         expect(summary[0].startTime).toBeTypeOf('number');
       });
 
-      it.todo('should throw an error if home or away team is already playing');
-      it.todo('should throw an error for invalid or empty team names');
+      it('should throw an error if home or away team is already playing', () => {
+        scoreboard.startMatch('Mexico', 'Canada');
+        expect(() => scoreboard.startMatch('Mexico', 'Germany')).toThrow('Team is already playing');
+        expect(() => scoreboard.startMatch('Germany', 'Canada')).toThrow('Team is already playing');
+      });
+
+      it('should throw an error for empty team names', () => {
+        expect(() => scoreboard.startMatch('', 'Canada')).toThrow('Team names cannot be empty');
+        expect(() => scoreboard.startMatch('Mexico', '')).toThrow('Team names cannot be empty');
+      });
     });
 
     describe('Update score', () => {
