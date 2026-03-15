@@ -24,7 +24,7 @@ describe('Live Football World Cup Scoreboard', () => {
             awayScore: 0,
           }),
         );
-        expect(summary[0].startTime).toBeTypeOf('number');
+        expect(summary[0].sequenceNumber).toBeTypeOf('number');
       });
 
       it('should throw an error if home or away team is already playing', () => {

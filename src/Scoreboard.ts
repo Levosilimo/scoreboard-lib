@@ -3,11 +3,12 @@ export interface Match {
   awayTeam: string;
   homeScore: number;
   awayScore: number;
-  startTime: number;
+  sequenceNumber: number;
 }
 
 export class Scoreboard {
   private matches: Map<string, Match> = new Map();
+  private nextSequence = 0;
 
   startMatch(homeTeam: string, awayTeam: string): void {
     if (!homeTeam.trim() || !awayTeam.trim()) {
@@ -31,7 +32,7 @@ export class Scoreboard {
       awayTeam,
       homeScore: 0,
       awayScore: 0,
-      startTime: Date.now(),
+      sequenceNumber: this.nextSequence++,
     };
     this.matches.set(`${homeTeam}-${awayTeam}`, match);
   }
@@ -60,6 +61,9 @@ export class Scoreboard {
   }
 
   getSummary(): Match[] {
-    return Array.from(this.matches.values());
+    return Array.from(this.matches.values()).sort((a, b) => {
+      const scoreDiff = b.homeScore + b.awayScore - (a.homeScore + a.awayScore);
+      return scoreDiff !== 0 ? scoreDiff : b.sequenceNumber - a.sequenceNumber;
+    });
   }
 }
