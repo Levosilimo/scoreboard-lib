@@ -36,6 +36,20 @@ export class Scoreboard {
     this.matches.set(`${homeTeam}-${awayTeam}`, match);
   }
 
+  updateScore(homeTeam: string, awayTeam: string, homeScore: number, awayScore: number): void {
+    if (homeScore < 0 || awayScore < 0) {
+      throw new Error('Scores cannot be negative');
+    }
+
+    const match = this.matches.get(`${homeTeam}-${awayTeam}`);
+    if (!match) {
+      throw new Error('Match not found');
+    }
+
+    match.homeScore = homeScore;
+    match.awayScore = awayScore;
+  }
+
   getSummary(): Match[] {
     return Array.from(this.matches.values());
   }

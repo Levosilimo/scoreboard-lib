@@ -42,7 +42,6 @@ describe('Live Football World Cup Scoreboard', () => {
     describe('Update score', () => {
       it('should properly update the score for an ongoing match', () => {
         scoreboard.startMatch('Mexico', 'Canada');
-        // @ts-expect-error - Expected failure: updateScore does not exist yet
         scoreboard.updateScore('Mexico', 'Canada', 0, 5);
 
         const summary = scoreboard.getSummary();
@@ -51,17 +50,14 @@ describe('Live Football World Cup Scoreboard', () => {
       });
 
       it('should throw an error if the match is not found', () => {
-        // @ts-expect-error - Expected failure: updateScore does not exist yet
         expect(() => scoreboard.updateScore('Spain', 'Brazil', 1, 1)).toThrow('Match not found');
       });
 
       it('should throw an error if provided scores are negative', () => {
         scoreboard.startMatch('Mexico', 'Canada');
-        // @ts-expect-error - Expected failure: updateScore does not exist yet
         expect(() => scoreboard.updateScore('Mexico', 'Canada', -1, 0)).toThrow(
           'Scores cannot be negative',
         );
-        // @ts-expect-error - Expected failure: updateScore does not exist yet
         expect(() => scoreboard.updateScore('Mexico', 'Canada', 0, -5)).toThrow(
           'Scores cannot be negative',
         );
