@@ -50,6 +50,15 @@ export class Scoreboard {
     match.awayScore = awayScore;
   }
 
+  finishMatch(homeTeam: string, awayTeam: string): void {
+    const key = `${homeTeam}-${awayTeam}`;
+    if (!this.matches.has(key)) {
+      throw new Error('Match not found');
+    }
+
+    this.matches.delete(key);
+  }
+
   getSummary(): Match[] {
     return Array.from(this.matches.values());
   }

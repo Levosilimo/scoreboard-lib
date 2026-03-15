@@ -67,14 +67,12 @@ describe('Live Football World Cup Scoreboard', () => {
     describe('Finish match', () => {
       it('should successfully remove an ongoing match from the scoreboard', () => {
         scoreboard.startMatch('Mexico', 'Canada');
-        // @ts-expect-error - Expected failure: finishMatch does not exist yet
         scoreboard.finishMatch('Mexico', 'Canada');
 
         expect(scoreboard.getSummary().length).toBe(0);
       });
 
       it('should gracefully handle attempts to finish a non-existent match', () => {
-        // @ts-expect-error - Expected failure: finishMatch does not exist yet
         expect(() => scoreboard.finishMatch('Unknown', 'Team')).toThrow('Match not found');
       });
     });
