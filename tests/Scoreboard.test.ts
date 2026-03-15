@@ -11,10 +11,8 @@ describe('Live Football World Cup Scoreboard', () => {
   describe('Core Operations', () => {
     describe('Start a new match', () => {
       it('should start a match with an initial score of 0 - 0', () => {
-        // @ts-expect-error - Expected failure: startMatch does not exist yet
         scoreboard.startMatch('Mexico', 'Canada');
 
-        // @ts-expect-error - Expected failure: getSummary does not exist yet
         const summary = scoreboard.getSummary();
 
         expect(summary.length).toBe(1);
