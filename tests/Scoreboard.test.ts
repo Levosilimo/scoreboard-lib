@@ -78,11 +78,33 @@ describe('Live Football World Cup Scoreboard', () => {
     });
 
     describe('Get a summary', () => {
-      it.todo('should return matches ordered by total score in descending order');
-      it.todo(
-        'should order matches with the same total score by recency (most recently started first)',
-      );
-      it.todo('should return an empty summary if no matches are in progress');
+      it('should return matches ordered by total score in descending order', () => {
+        scoreboard.startMatch('Mexico', 'Canada');
+        scoreboard.updateScore('Mexico', 'Canada', 0, 5);
+
+        scoreboard.startMatch('Spain', 'Brazil');
+        scoreboard.updateScore('Spain', 'Brazil', 10, 2);
+
+        const summary = scoreboard.getSummary();
+        expect(summary[0].homeTeam).toBe('Spain');
+        expect(summary[1].homeTeam).toBe('Mexico');
+      });
+
+      it('should order matches with the same total score by recency (most recently started first)', () => {
+        scoreboard.startMatch('Spain', 'Brazil');
+        scoreboard.updateScore('Spain', 'Brazil', 10, 2);
+
+        scoreboard.startMatch('Uruguay', 'Italy');
+        scoreboard.updateScore('Uruguay', 'Italy', 6, 6);
+
+        const summary = scoreboard.getSummary();
+        expect(summary[0].homeTeam).toBe('Uruguay');
+        expect(summary[1].homeTeam).toBe('Spain');
+      });
+
+      it('should return an empty summary if no matches are in progress', () => {
+        expect(scoreboard.getSummary().length).toBe(0);
+      });
     });
   });
 });
